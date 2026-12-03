@@ -23,6 +23,6 @@
     "bench": "node scripts/bench.mjs"
   },
   "engines": { "node": ">=18" },
-  "repository": { "type": "git", "url": "git+https://github.com/KULLANICI_ADI/jev-flash.git" },
-  "homepage": "https://github.com/KULLANICI_ADI/jev-flash#readme"
+  "repository": { "type": "git", "url": "git+https://github.com/Mervebeyazal/jev-flash.git" },
+  "homepage": "https://github.com/Mervebeyazal/jev-flash#readme"
 }
