@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+.vercel/
+*.zip
+coverage/
+apps/trendyol-demo/public/sdk/

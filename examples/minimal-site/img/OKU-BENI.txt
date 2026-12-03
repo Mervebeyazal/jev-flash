@@ -1,0 +1,3 @@
+Fotoğraflarınızı bu klasöre koyun (örn. p001-1.jpg) ve js/data/photos.js dosyasında ürün koduna bağlayın.
+Ürün kodu / ürün adı listesi: js/data/products.js (P001 = Beyaz Deri Sneaker, P002 = Siyah Omuz Çantası, ...).
+Yalnızca kendi çektiğiniz veya serbest lisanslı (Unsplash/Pexels/Pixabay) fotoğrafları kullanın.

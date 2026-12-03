@@ -1,0 +1,8 @@
+{
+  "name": "jev-flash-chrome-extension",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": { "build": "node scripts/build.mjs", "zip": "node scripts/zip.mjs" },
+  "dependencies": { "jev-flash": "*" }
+}

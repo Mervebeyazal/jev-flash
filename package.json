@@ -1,0 +1,30 @@
+{
+  "name": "jev-flash-monorepo",
+  "version": "0.2.0",
+  "private": true,
+  "description": "JEV Flash – Trendyol Esnaf Modu (SDK + demo mağaza + Chrome Extension)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:sdk": "npm run build -w jev-flash",
+    "build:demo": "npm run build -w trendyol-demo",
+    "build:extension": "npm run build -w jev-flash-chrome-extension",
+    "build": "npm run build:sdk && npm run build:demo && npm run build:extension",
+    "test": "vitest run",
+    "test:e2e": "node tests-e2e/run.mjs",
+    "bench": "node scripts/bench.mjs",
+    "dev": "npm run dev -w trendyol-demo",
+    "test:e2e:ext": "node tests-e2e/extension.mjs",
+    "zip:extension": "npm run zip -w jev-flash-chrome-extension",
+    "test:e2e:site": "node tests-e2e/example-site.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0",
+    "playwright-core": "^1.50.0",
+    "vite": "^6.0.0",
+    "vitest": "^3.0.0"
+  }
+}

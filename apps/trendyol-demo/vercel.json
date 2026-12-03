@@ -1,0 +1,9 @@
+{
+  "installCommand": "cd ../.. && npm install && npm run build:sdk",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": null,
+  "headers": [
+    { "source": "/sdk/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }] }
+  ]
+}

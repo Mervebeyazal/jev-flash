@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "JEV Flash · Esnaf Modu (DEMO prototip)",
+  "version": "0.2.0",
+  "description": "Bağımsız prototip: Trendyol gezinme davranışından, çıkış anında temsili (DEMO) kişisel kupon. Trendyol ile bağlantılı değildir.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://*.trendyol.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "JEV Flash Esnaf Modu", "default_popup": "popup/popup.html" },
+  "content_scripts": [
+    { "matches": ["https://*.trendyol.com/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" }
+}

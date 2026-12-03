@@ -1,0 +1,28 @@
+{
+  "name": "jev-flash",
+  "version": "0.2.0",
+  "description": "Esnaf Modu: çıkış anında, sınırlı aday havuzundan en yüksek satın alma eğilimli ürüne anlık kupon/indirim önerisi. Framework bağımsız, tek satırla gömülebilir JavaScript SDK (DEMO).",
+  "keywords": ["exit-intent", "e-commerce", "coupon", "decision-engine", "jev", "esnaf-modu", "trendyol-demo"],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/jev-flash.cjs",
+  "module": "./dist/jev-flash.esm.js",
+  "browser": "./dist/jev-flash.min.js",
+  "unpkg": "./dist/jev-flash.min.js",
+  "jsdelivr": "./dist/jev-flash.min.js",
+  "exports": {
+    ".": { "import": "./dist/jev-flash.esm.js", "require": "./dist/jev-flash.cjs", "default": "./dist/jev-flash.esm.js" },
+    "./decision-contract": "./src/decision-contract.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "src", "README.md", "LICENSE"],
+  "sideEffects": ["./src/auto-init.js", "./dist/jev-flash.min.js"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build",
+    "bench": "node scripts/bench.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/KULLANICI_ADI/jev-flash.git" },
+  "homepage": "https://github.com/KULLANICI_ADI/jev-flash#readme"
+}
