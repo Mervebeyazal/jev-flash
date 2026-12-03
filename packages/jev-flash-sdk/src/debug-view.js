@@ -182,7 +182,7 @@ export function createDebugView(doc, container, actions, opts = {}) {
       ['Varyant', d.variant === 'v2' ? 'V2 · Esnaf Modu AÇIK' : 'V1 · Esnaf Modu KAPALI'],
       ['Mod', d.settings.testMode ? 'TEST (örnek davranış, analitik dışı)' : 'normal (gerçek davranış)'],
       ['Takip', d.settings.enabled && d.settings.consent === true ? 'ETKİN' : d.settings.consent === null ? 'izin bekleniyor' : 'devre dışı'],
-      ['Oturum', d.session ? fmtTime(d.session.startedAt) + ' · teklif ' + d.session.offersShown + '/' + d.config.offer.maxPerSession + ' · aktif ' + Math.round((d.session.activeMs || 0) / 1000) + ' sn' + (d.session.purchased ? ' · SATIN ALINDI' : '') : 'yok'],
+      ['Oturum', d.session ? fmtTime(d.session.startedAt) + ' · teklif ' + d.session.offersShown + '/' + (d.allowedOffers != null ? d.allowedOffers : d.config.offer.maxPerSession) + ' · aktif ' + Math.round((d.session.activeMs || 0) / 1000) + ' sn' + (d.session.purchased ? ' · SATIN ALINDI' : '') : 'yok'],
       ['Seçilen ürün', ld && ld.decisionOutput && ld.decisionOutput.selectedProductId ? ld.decisionOutput.selectedProductId : '—'],
       ['Gerekçe kodu', ld && ld.decisionOutput ? ld.decisionOutput.reasonCode : '—'],
       ['Kullanılan motor', meta ? meta.engine + (meta.fellBack ? ' (FALLBACK: ' + meta.fallbackReason + ')' : '') + ' · istenen: ' + meta.requestedEngine : '—'],

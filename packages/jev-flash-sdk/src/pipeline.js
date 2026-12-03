@@ -63,7 +63,7 @@ export async function handleExit(state0, signal, now, cfg, deps = {}) {
   let offer = null;
 
   if (!guard.eligible) {
-    decision.rationale = guard.checks.filter((c) => !c.ok).map((c) => 'Engellendi: ' + c.label + (c.detail ? ' (' + c.detail + ')' : ''));
+    decision.rationale = guard.checks.filter((c) => !c.ok).map((c) => 'Koşul sağlanmadı: ' + c.label + (c.detail ? ' (' + c.detail + ')' : ''));
   } else {
     const input = toDecisionInput(pool, exit, state.session, now, cfg);
     const { output, meta } = await runDecision({ pool, input, context: { exit }, cfg, registry: deps.registry, perf: deps.perf });

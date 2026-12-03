@@ -11,6 +11,7 @@ import { buildCandidatePool } from './candidate-pool.js';
 import { expireActive, getVisibleOffer, handleExit, createTestOffer, closeOffer, recordPurchase } from './pipeline.js';
 import { recordEvent, computeMetrics, variantOf } from './analytics.js';
 import { createEngineRegistry } from './jev-adapter.js';
+import { allowedOffers } from './offer-engine.js';
 import { buildSampleProducts, builtinSampleProducts, SAMPLE_SCENARIOS } from './sample-behavior.js';
 
 export function createService({ storage, now = () => Date.now(), perf, registry, fetchImpl, overrides = {}, catalog = null, deliverOffer = null, lockName = 'jev-flash-state' } = {}) {
@@ -64,6 +65,7 @@ export function createService({ storage, now = () => Date.now(), perf, registry,
       topProductId: ranking[0] ? ranking[0].productId : null,
       pool: ld && ld.pool ? ld.pool : buildCandidatePool(state.products, t, cfg),
       exitIntent: state.exitIntent, lastDecision: ld, activeOffer: state.activeOffer, offerHistory: state.offerHistory,
+      allowedOffers: allowedOffers(state, cfg.offer),
       lastOfferAt: state.lastOfferAt, diag: state.diag, metrics: computeMetrics(state), log: state.analytics.log.slice(0, 40),
       config: { offer: cfg.offer, exitIntent: cfg.exitIntent, decision: cfg.decision, weights: cfg.scoring.weights },
       engines: reg.names(), samples: SAMPLE_SCENARIOS
